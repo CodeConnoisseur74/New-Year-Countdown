@@ -43,9 +43,9 @@ http://www.schillmania.com/projects/snowstorm/
 Google Fonts: Lato
 ## Media
 Shutterstiock
-New Years. eve fireworks. over the city of St. John's, Newfoundland
+New Years Eve fireworks over the city of St. John's, Newfoundland
 Introspective Design
 
 ## Other
 Ami I Responsive? Testing the Responsive design of the Website.
-Responsinator http://www.responsinator.com/
+Responsinator: http://www.responsinator.com/
