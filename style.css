@@ -1,93 +1,113 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-image: url("img/st-johns-nye.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: scroll;
+  overflow-y: auto;
 }
 
 body {
-    background-image: url('img/st-johns-nye.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center center;
-    height: 100vh;
-    color: #fff;
-    font-family: 'Lato', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin: 0;
-    overflow: hidden;
+  background-image: url("img/st-johns-nye.png"); /* add this */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  overflow-y: auto;
+
+  min-height: 100vh;
+  background: transparent; /* background handled by html */
+  margin: 0;
+  color: #fff;
+  font-family: "Lato", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 /* Add a dark overlay */
 body::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+  content: "";
+  position: fixed; /* was absolute */
+  inset: 0; /* replaces top/left/width/height */
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  pointer-events: none;
 }
-
 body * {
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 h1 {
-    font-size: 60px;
-    margin: -80px 0 40px;
+  font-size: 60px;
+  margin: -80px 0 40px;
 }
 
 .year {
-    font-size: 200px;
-    z-index: 1;
-    opacity: 0.2;
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+  font-size: 200px;
+  opacity: 0.2;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 40%);
 }
 
 .countdown {
-    /* display: flex; */
-    display: none;
-    transform: scale(2);
+  /* display: flex; */
+  display: none;
+  transform: scale(2);
 }
 
 .time {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 15px;
 }
 
 .time h2 {
-    margin: 0 0 5px;
+  margin: 0 0 5px;
 }
 
-@media(max-width: 600px) {
-    h1 {
-        font-size: 45px;
-    }
+.fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .year {
-        font-size: 150px;
-    }
+@media (max-width: 600px) {
+  h1 {
+    font-size: 45px;
+  }
 
-    .time {
-        margin: 5px;
-    }
+  .year {
+    font-size: 150px;
+  }
 
-    .time h2 {
-        font-size: 12px;
-        margin: 0;
-    }
+  .time {
+    margin: 5px;
+  }
 
-    .time small {
-        font-size: 10px;
-    }
+  .time h2 {
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .time small {
+    font-size: 10px;
+  }
 }

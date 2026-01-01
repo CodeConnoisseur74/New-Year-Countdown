@@ -1,40 +1,61 @@
-const days = document.getElementById('days');
-const hours = document.getElementById('hours');
-const minutes = document.getElementById('minutes');
-const seconds = document.getElementById('seconds');
-const countdown = document.getElementById('countdown');
-const year = document.getElementById('year')
-const loading = document.getElementById('loading');
+const days = document.getElementById("days");
+const hours = document.getElementById("hours");
+const minutes = document.getElementById("minutes");
+const seconds = document.getElementById("seconds");
+const countdown = document.getElementById("countdown");
+const year = document.getElementById("year");
+const loading = document.getElementById("loading");
+
+// Fireworks.js (loaded via CDN in index.html)
+// Note: GitHub Pages / static hosting friendly, no build step needed.
+const container = document.querySelector(".fireworks");
+
+const fireworks = new Fireworks.default(container, {
+  background: "transparent",
+  autoresize: true,
+  opacity: 0.8,
+  acceleration: 1.05,
+  particles: 80,
+  traceLength: 3,
+});
+
+fireworks.start();
 
 const currentYear = new Date().getFullYear();
 
-const newYearTime = new Date(`January 01 ${currentYear +1} 00:00:00`);
+const newYearTime = new Date(`January 01 ${currentYear + 1} 00:00:00`);
 
 // Set background year
 year.innerText = currentYear + 1;
 
 // Update countdown time
 function updateCountdown() {
-    const currentTime = new Date();
-    const diff = newYearTime - currentTime;
+  const currentTime = new Date();
+  const diff = newYearTime - currentTime;
 
-    const d = Math.floor(diff / 1000 / 60 / 60 / 24);
-    const h = Math.floor(diff / 1000 / 60 / 60) % 24;
-    const m = Math.floor(diff / 1000 / 60) % 60;
-    const s = Math.floor(diff / 1000) % 60;
+  const d = Math.floor(diff / 1000 / 60 / 60 / 24);
+  const h = Math.floor(diff / 1000 / 60 / 60) % 24;
+  const m = Math.floor(diff / 1000 / 60) % 60;
+  const s = Math.floor(diff / 1000) % 60;
 
-    // Add values to DOM
-    days.innerHTML = d;
-    hours.innerHTML = h < 10 ? '0' + h : h;
-    minutes.innerHTML = m < 10 ? '0' + m : m;
-    seconds.innerHTML = s < 10 ? '0' + s : s;
+  // Add values to DOM
+  days.innerHTML = d;
+  hours.innerHTML = h < 10 ? "0" + h : h;
+  minutes.innerHTML = m < 10 ? "0" + m : m;
+  seconds.innerHTML = s < 10 ? "0" + s : s;
 }
 
 // Show spinner before countdown
 setTimeout(() => {
-    loading.remove();
-    countdown.style.display = 'flex';
+  loading.remove();
+  countdown.style.display = "flex";
 }, 1000);
 
 // Run every second
 setInterval(updateCountdown, 1000);
+
+// If you want fireworks ONLY at midnight, uncomment this block:
+// setInterval(() => {
+//   const diff = newYearTime - new Date();
+//   if (diff <= 0 && fireworks) fireworks.start();
+// }, 500);
