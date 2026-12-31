@@ -1,3 +1,4 @@
+
 const days = document.getElementById("days");
 const hours = document.getElementById("hours");
 const minutes = document.getElementById("minutes");
@@ -19,18 +20,34 @@ const fireworks = new Fireworks.default(container, {
   traceLength: 3,
 });
 
-fireworks.start();
+// Track fireworks state
+let fireworksActive = false;
 
-const currentYear = new Date().getFullYear();
+// Start fireworks on January 1 and stop on January 2
+function updateFireworks(currentTime) {
+  const isNewYearsDay =
+    currentTime.getMonth() === 0 &&
+    currentTime.getDate() === 1;
 
-const newYearTime = new Date(`January 01 ${currentYear + 1} 00:00:00`);
-
-// Set background year
-year.innerText = currentYear + 1;
+  if (isNewYearsDay && !fireworksActive) {
+    fireworks.start();
+    fireworksActive = true;
+  } else if (!isNewYearsDay && fireworksActive) {
+    fireworks.stop();
+    fireworksActive = false;
+  }
+}
 
 // Update countdown time
 function updateCountdown() {
   const currentTime = new Date();
+  const currentYear = currentTime.getFullYear();
+
+  // Automatically calculate the next New Year
+  const newYearTime = new Date(
+    currentYear + 1, 0, 1, 0, 0, 0
+  );
+
   const diff = newYearTime - currentTime;
 
   const d = Math.floor(diff / 1000 / 60 / 60 / 24);
@@ -38,11 +55,17 @@ function updateCountdown() {
   const m = Math.floor(diff / 1000 / 60) % 60;
   const s = Math.floor(diff / 1000) % 60;
 
+  // Set background year
+  year.innerText = currentYear + 1;
+
   // Add values to DOM
   days.innerHTML = d;
   hours.innerHTML = h < 10 ? "0" + h : h;
   minutes.innerHTML = m < 10 ? "0" + m : m;
   seconds.innerHTML = s < 10 ? "0" + s : s;
+
+  // Update fireworks status
+  updateFireworks(currentTime);
 }
 
 // Show spinner before countdown
@@ -51,11 +74,8 @@ setTimeout(() => {
   countdown.style.display = "flex";
 }, 1000);
 
+// Run immediately on page load
+updateCountdown();
+
 // Run every second
 setInterval(updateCountdown, 1000);
-
-// If you want fireworks ONLY at midnight, uncomment this block:
-// setInterval(() => {
-//   const diff = newYearTime - new Date();
-//   if (diff <= 0 && fireworks) fireworks.start();
-// }, 500);
